@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaza — الشروط والسياسات</title>
+<meta name="claude:search" content="Policies page of the Plaza multi-brand online mall: terms of use, seller terms for brands, return and exchange policy, privacy policy and contact details, filled in from the store settings. Arabic text page with a navy header and section links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>P</b>Plaza</a>
+    <nav class="acts"><a class="btn sm" href="index.html">رجوع للتسوق</a></nav>
+  </div>
+</header>
+<nav class="dash-nav" aria-label="الأقسام"><div class="wrap scroll" id="toc"></div></nav>
+<main class="wrap policy" id="doc"><p class="muted">جاري التحميل…</p></main>
+<footer class="site"><div class="wrap"><a class="logo" href="index.html"><b>P</b>Plaza</a><p class="foot-info" id="footInfo"></p></div></footer>
+<script src="js/store.js"></script>
+<script>
+{
+  const P = Plaza, esc = P.esc, $ = s => document.querySelector(s);
+  function render() {
+    const s = P.db.settings, st = s.store || {}, name = esc(st.name || 'Plaza');
+    const days = (+st.returnDays || 0).toLocaleString('ar-EG'), comm = (+s.commission || 0).toLocaleString('ar-EG');
+    const ship = P.fmt(s.shipping), free = P.fmt(s.freeOver);
+    const contact = [st.email && `الإيميل: <a href="mailto:${esc(st.email)}" dir="ltr">${esc(st.email)}</a>`, st.phone && `التليفون / واتساب: <span dir="ltr">${esc(st.phone)}</span>`, st.address && `العنوان: ${esc(st.address)}`].filter(Boolean);
+    const reach = contact.length ? 'كلّمنا على ' + (st.email ? `<a href="mailto:${esc(st.email)}" dir="ltr">${esc(st.email)}</a>` : `<span dir="ltr">${esc(st.phone)}</span>`) : 'تواصل معانا من بيانات التواصل تحت';
+    const sections = [
+      ['terms', 'الشروط والأحكام', `
+        <p>${name} منصة بتجمع براندات مستقلة في مكان واحد. استخدامك للموقع أو طلبك منه معناه إنك موافق على الشروط دي.</p>
+        <ul>
+          <li>كل براند هو البائع ومسؤول عن منتجاته: الوصف والصور والمقاسات والجودة والشحن. ${name} بيوفّر المكان والسلة ومتابعة الطلبات.</li>
+          <li>الأسعار بالجنيه المصري، والسعر اللي بيتحسب هو السعر وقت ما بتأكد الطلب.</li>
+          <li>الطلب بيتسجل لما يظهرلك رقم الطلب. لو منتج خلص بعد ما طلبته، البراند ممكن يلغي الجزء ده ونبلغك، ومش هتدفع حقه.</li>
+          <li>الدفع كاش عند الاستلام. لو طلبت من أكتر من براند، كل براند بيشحن لوحده فبتدفع لكل شحنة وقت ما توصلك.</li>
+          <li>الشحن ${ship} لكل براند، ومجاني على كل البراندات لو إجمالي طلبك ${free} أو أكتر.</li>
+          <li>من حق ${name} يوقف أي براند أو يشيل أي منتج مخالف أو مضلل.</li>
+          <li>ممكن نحدّث الشروط دي من وقت للتاني، والنسخة اللي على الصفحة دي هي اللي شغالة.</li>
+        </ul>`],
+      ['returns', 'الاسترجاع والاستبدال', `
+        <ul>
+          <li>تقدر ترجّع أو تستبدل أي منتج خلال <b>${days} يوم</b> من يوم ما استلمته.</li>
+          <li>لازم يكون المنتج بحالته: مش ملبوس أو مستعمل، وبالتيكت والعلبة أو الكيس الأصلي.</li>
+          <li>لو المنتج فيه عيب أو وصلك غلط (مقاس أو لون غير اللي طلبته)، البراند بيتحمّل مصاريف الشحن والاستبدال.</li>
+          <li>لو بترجّع لأنك غيّرت رأيك أو المقاس مش مظبوط، مصاريف شحن الإرجاع عليك.</li>
+          <li>الفلوس بترجعلك خلال 14 يوم من ما البراند يستلم المنتج ويتأكد من حالته.</li>
+          <li>عشان ترجّع أو تستبدل: ${reach} ومعاك رقم الطلب (بيبدأ بـ PZ)، وهنوصّلك بالبراند.</li>
+        </ul>`],
+      ['privacy', 'الخصوصية', `
+        <ul>
+          <li>بناخد منك الاسم ورقم الموبايل والعنوان، والإيميل لو كتبته، عشان نوصّلك الطلب ونبلغك بحالته بس.</li>
+          <li>البراند اللي بيشحنلك بيشوف بياناتك دي عشان يقدر يوصّلك. مش بنبيع بياناتك ومش بنديها لحد تاني.</li>
+          <li>السلة والمفضلة متخزنين على جهازك انت، مش عندنا.</li>
+          <li>أصحاب البراندات: كلمة السر متخزنة متشفرة، ومحدش يقدر يشوفها حتى إحنا.</li>
+          <li>عايز نمسح بياناتك؟ ${reach}.</li>
+        </ul>`],
+      ['sellers', 'شروط البيع على ' + name, `
+        <ul>
+          <li>أي براند بيتسجل بيتراجع من الإدارة الأول، ومنتجاته بتظهر للعملاء بعد الموافقة.</li>
+          <li>انت مسؤول إن المنتجات أصلية، وإن الصور والوصف والمقاسات والألوان والمخزون مظبوطين.</li>
+          <li>جهّز واشحن الطلب خلال 3 أيام شغل، وحدّث حالته من لوحة البراند أول بأول.</li>
+          <li>عمولة ${name} <b>${comm}٪</b> من سعر المنتجات اللي بتتباع وبتتسلم، ومن غير مصاريف الشحن.</li>
+          <li>بتلتزم بسياسة الاسترجاع والاستبدال اللي فوق.</li>
+          <li>${name} من حقها توقف البراند لو في شكاوى متكررة أو منتجات مخالفة.</li>
+        </ul>`],
+      ['contact', 'تواصل معانا', contact.length ? `<ul>${contact.map(c => `<li>${c}</li>`).join('')}</ul>` : '<p class="muted">بيانات التواصل لسه متضافتش.</p>']
+    ];
+    $('#toc').innerHTML = sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+    $('#doc').innerHTML = `<h1>الشروط والسياسات</h1>` + sections.map(([id, t, body]) => `<section id="${id}"><h2>${t}</h2>${body}</section>`).join('');
+    $('#footInfo').innerHTML = contact.join(' · ');
+    document.title = (st.name || 'Plaza') + ' — الشروط والسياسات';
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  }
+  P.init('shop').then(render).catch(P.fail);
+}
+</script>
+</body>
+</html>

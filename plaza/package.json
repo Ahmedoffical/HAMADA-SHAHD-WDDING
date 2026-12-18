@@ -1,0 +1,22 @@
+{
+  "name": "plaza",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plaza — مول إلكتروني لكذا براند في سلة واحدة",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "demo": "node server/index.js --demo",
+    "admin-password": "node scripts/admin-password.js",
+    "backup": "node scripts/backup.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "express": "5.3.0",
+    "nodemailer": "10.6.7"
+  }
+}

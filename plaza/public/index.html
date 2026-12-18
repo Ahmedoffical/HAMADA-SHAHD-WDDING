@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaza</title>
+<meta name="claude:search" content="Plaza is an Arabic online mall where many brands sell their products and a shopper fills one cart from several brands. The shop page has brand search, category chips, a two-handle price range filter, favourites and a cart drawer that groups items by brand, with a fly-to-cart animation. Dark navy header with coral accents, like a multi-vendor marketplace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><b>P</b>Plaza</a>
+    <div class="search" role="search">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="دوّر على براند أو منتج…" autocomplete="off" aria-label="بحث">
+      <div id="suggest" class="suggest" hidden></div>
+    </div>
+    <nav class="acts">
+      <button class="icon-btn" id="favBtn" title="المفضلة" aria-label="المفضلة"></button>
+      <button class="icon-btn" id="ordersBtn" title="طلباتي" aria-label="طلباتي"></button>
+      <button class="icon-btn cart-btn" id="cartBtn" aria-label="السلة"></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-txt">
+      <div class="hero-logo" aria-label="Plaza"><b>P</b><span>Plaza</span></div>
+      <span class="kicker"><i class="dot"></i><span id="kicker">البراندات فاتحة دلوقتي</span></span>
+      <h1>مول كامل<br>في سلة واحدة</h1>
+      <p class="lead">لف على كل البراندات، اختار اللي يعجبك من أكتر من براند، وادفع مرة واحدة. كل براند بيجهّز طلبه ويشحنه لحد عندك.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#shop">ابدأ التسوق</a>
+        <a class="btn ghost" href="brand.html">عندك براند؟ افتح محلك</a>
+      </div>
+      <div class="quick" id="quick" aria-label="أقسام سريعة"></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="mall" id="mall"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-h"><h2>البراندات</h2><span class="muted" id="brandsNote"></span></div>
+  <div class="brands scroll" id="brands"></div>
+</section>
+
+<main class="wrap shop" id="shop">
+  <aside class="filters" id="filters" aria-label="الفلاتر">
+    <div class="only-m" style="justify-content:space-between;align-items:center">
+      <h3 style="margin:0">الفلاتر</h3>
+      <button class="icon-btn" id="filtersClose" aria-label="قفل"></button>
+    </div>
+    <div>
+      <h3>القسم</h3>
+      <div class="chips" id="cats"></div>
+    </div>
+    <div id="sizeBox" hidden>
+      <h3>المقاس</h3>
+      <div class="chips" id="sizes"></div>
+    </div>
+    <div>
+      <h3>السعر <small class="muted" id="priceLbl"></small></h3>
+      <div class="range">
+        <div class="track"></div><div class="fill" id="pfill"></div>
+        <input type="range" id="pmin" aria-label="أقل سعر">
+        <input type="range" id="pmax" aria-label="أعلى سعر">
+      </div>
+      <div class="pnums">
+        <input id="pminN" type="number" inputmode="numeric" aria-label="من">
+        <span class="muted">إلى</span>
+        <input id="pmaxN" type="number" inputmode="numeric" aria-label="إلى">
+      </div>
+      <div class="presets" id="presets"></div>
+    </div>
+    <div>
+      <label class="check"><input type="checkbox" id="inStock"> المتاح بس</label>
+      <label class="check"><input type="checkbox" id="onSale"> عليه خصم</label>
+      <label class="check"><input type="checkbox" id="favOnly"> المفضلة بس</label>
+    </div>
+    <button class="btn soft block" id="resetF">مسح كل الفلاتر</button>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <button class="btn ghost sm only-m" id="filtersOpen"></button>
+      <span class="info" id="resultInfo"></span>
+      <div class="active-chips" id="activeChips"></div>
+      <select id="sort" aria-label="ترتيب">
+        <option value="new">الأحدث</option>
+        <option value="low">السعر: من الأقل</option>
+        <option value="high">السعر: من الأعلى</option>
+        <option value="sale">أكبر خصم</option>
+        <option value="name">الاسم</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div><a class="logo" href="index.html"><b>P</b>Plaza</a><p class="foot-info" id="footInfo"></p></div>
+    <nav>
+      <a href="brand.html">بيع على Plaza</a>
+      <a href="policies.html#terms">الشروط والأحكام</a>
+      <a href="policies.html#returns">الاسترجاع والاستبدال</a>
+      <a href="policies.html#privacy">الخصوصية</a>
+      <a href="policies.html#contact">تواصل معانا</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="cart" aria-label="السلة">
+  <header><h2 id="cartTitle">السلة</h2><button class="icon-btn" data-close aria-label="قفل"></button></header>
+  <div class="content" id="cartBody"></div>
+  <footer id="cartFoot"></footer>
+</aside>
+
+<aside class="drawer" id="orders" aria-label="طلباتي">
+  <header><h2>طلباتي</h2><button class="icon-btn" data-close aria-label="قفل"></button></header>
+  <div class="content" id="ordersBody"></div>
+</aside>
+
+<div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" id="modalBox"></div></div>
+
+<script src="js/store.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>
